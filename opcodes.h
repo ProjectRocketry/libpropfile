@@ -7,14 +7,14 @@
 #include <cstdio>
 #include <cstdlib>
 #include "prop_hc_interface.h"
-enum class OperandType : uint8_t { None, String, Int, Float, Bool, UInt };
+enum class OperandType : uint8_t { None, String, Int, Float, Bool, UInt, StringLiteral };
 // Helper: strips outer parens so (a, b) becomes a, b inside braces
 #define UNPACK(...) __VA_ARGS__
 
 //           name         code   str           optype               aliases     poptypes                          pushtypes
 #define OPCODE_LIST(X) \
     X(LoadInt,      0x10, "loadint",     OperandType::Int,    (),       (),                                        (ValueType::Int))    \
-    X(LoadString,   0x11, "loadstring",  OperandType::String, (),       (),                                        (ValueType::String)) \
+    X(LoadString,   0x11, "loadstring",  OperandType::StringLiteral, (),       (),                                        (ValueType::String)) \
     X(LoadFloat,    0x12, "loadfloat",   OperandType::Float,  (),       (),                                        (ValueType::Float))  \
     X(LoadVar,      0x13, "loadvar",     OperandType::String, (),       (),                                        (ValueType::Any))    \
     X(LoadArg,      0x14, "loadarg",     OperandType::UInt,   (),       (),                                        (ValueType::Any))    \

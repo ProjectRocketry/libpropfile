@@ -24,7 +24,8 @@ const std::vector<ValueType> ValueTypesUsedAtRuntime={
 	ValueType::Int,
 	ValueType::Float,
 	ValueType::Bool,
-	ValueType::UInt
+	ValueType::UInt,
+	ValueType::Null
 };
 const std::unordered_map<const ValueType, std::string> ValueTypeAsString={
 	{ ValueType::Null, "void" },
@@ -32,7 +33,8 @@ const std::unordered_map<const ValueType, std::string> ValueTypeAsString={
 	{ ValueType::Int, "int"},
 	{ ValueType::Float, "float"},
 	{ ValueType::Bool, "bool"},
-	{ ValueType::UInt, "uint"}
+	{ ValueType::UInt, "uint"},
+	{ ValueType::Any,  "any"}
 };
 struct Value {
 	ValueType type;
